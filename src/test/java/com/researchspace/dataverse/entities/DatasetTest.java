@@ -5,6 +5,7 @@ package com.researchspace.dataverse.entities;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
@@ -50,6 +51,28 @@ public class DatasetTest {
 		ds.setPersistentUrl(new URL(EXAMPLE_DOI_URL));
 		assertEquals(EXPECTED_DOI_ID, ds.getDoiId().get());
 	}
+	@Test
+	public void versionNumbersAreNotSent() throws IOException {
+		DatasetVersion version = new DatasetVersion();
+		version.setVersionNumber(2);
+		version.setVersionMinorNumber(1);
+
+		String json = new ObjectMapper().writeValueAsString(version);
+
+		assertFalse(json, json.contains("versionNumber"));
+		assertFalse(json, json.contains("versionMinorNumber"));
+		assertTrue(json, json.contains("metadataBlocks"));
+	}
+
+	@Test
+	public void versionNumbersAreReadFromResponses() throws IOException {
+		DatasetVersion version = new ObjectMapper()
+				.readValue("{\"versionNumber\":2,\"versionMinorNumber\":1}", DatasetVersion.class);
+
+		assertEquals(2, version.getVersionNumber());
+		assertEquals(1, version.getVersionMinorNumber());
+	}
+
 	@Test
 	public void testJacksonBehaviour() throws IOException {
 		Dataset dataverseDataset = new Dataset();
