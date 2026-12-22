@@ -5,6 +5,8 @@ package com.researchspace.dataverse.entities;
 
 import java.util.Date;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
 import com.researchspace.dataverse.entities.facade.License;
 
 import lombok.Data;
@@ -32,6 +34,13 @@ public class DatasetVersion {
 	private Date lastUpdateTime;
 	private Date createTime;
 	private DataSetMetadataBlock metadataBlocks;
-	private int versionNumber, versionMinorNumber;
+	/*
+	 * Read from responses but never sent: Dataverse sets the version numbers, and from 6.13 it
+	 * rejects a request that includes them.
+	 */
+	@JsonProperty(access = Access.WRITE_ONLY)
+	private int versionNumber;
+	@JsonProperty(access = Access.WRITE_ONLY)
+	private int versionMinorNumber;
 	private License license;
 }

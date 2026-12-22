@@ -1,5 +1,8 @@
 Significant changes since 0.1.0
 
+3.0.1 2026-12-22
+- fix: `versionNumber` and `versionMinorNumber` are no longer sent when creating or updating a dataset. Dataverse 6.13 and later reject requests that include them with a 400 "Managed fields cannot be changed" error. They are still read from responses.
+
 3.0.0 2026-07-28
 - Spring 6 / Hibernate 6 / Jakarta migration (RSDEV-444)
 
